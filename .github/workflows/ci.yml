@@ -20,3 +20,20 @@ jobs:
         run: npm run build
       - name: Imagen de Docker
         run: docker build -t pase-app .
+
+  deploy:
+    needs: test-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@latest
+      - name: Desplegar a producción
+        run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
