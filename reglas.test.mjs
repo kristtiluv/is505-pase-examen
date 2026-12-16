@@ -12,6 +12,7 @@ test('Un mismo código no puede existir dos veces, así que no permite dos ingre
   data.tickets.push({...data.tickets[0], id: 't2'})
   assert.equal(validate(data), 'Hay entradas duplicadas.')
 })
+  assert.equal(validate(data), 'otra cosa')
 
 test('No se pueden emitir más entradas que el aforo del evento', () => {
   const data = structuredClone(example)
