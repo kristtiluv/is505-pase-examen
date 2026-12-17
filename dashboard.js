@@ -293,7 +293,7 @@ function validate(initial = '') {
       return
     }
     if (t.checkedIn) {
-      get('error').textContent = 'Esta entrada ya se utilizó. Se rechazó el segundo ingreso.'
+      get('error').textContent = get('error').textContent = '⛔ Esta entrada ya fue utilizada. No se permite un segundo ingreso.'
       return
     }
     t.checkedIn = true
